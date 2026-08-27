@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Promotion System | Studio Hub</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=2.0">
+</head>
+<body>
+
+    <!-- 🔥 SHINY GLOWING TOP LIVE TICKER -->
+    <div class="ticker-wrap">
+        <div class="ticker-badge">
+            <span class="live-pulse"></span> LIVE UPDATES
+        </div>
+        <div class="ticker-marquee">
+            <div class="ticker-content">
+                <span class="ticker-item"><i class="fa-solid fa-fire text-gold"></i> <strong>Trending:</strong> Campaign 'Stuck Life' crossing digital reach benchmarks!</span>
+                <span class="ticker-item"><i class="fa-solid fa-bullhorn text-cyan"></i> <strong>Network:</strong> YouTube & Instagram multi-channel promo pipeline connected</span>
+                <span class="ticker-item"><i class="fa-solid fa-clapperboard text-gold"></i> <strong>Queue:</strong> New client movie submissions syncing in real-time</span>
+                <span class="ticker-item"><i class="fa-solid fa-chart-line text-cyan"></i> <strong>Status:</strong> Active promotions streaming directly from SQLite Database</span>
+            </div>
+            <!-- Duplicate for infinite seamless scroll -->
+            <div class="ticker-content" aria-hidden="true">
+                <span class="ticker-item"><i class="fa-solid fa-fire text-gold"></i> <strong>Trending:</strong> Campaign 'Stuck Life' crossing digital reach benchmarks!</span>
+                <span class="ticker-item"><i class="fa-solid fa-bullhorn text-cyan"></i> <strong>Network:</strong> YouTube & Instagram multi-channel promo pipeline connected</span>
+                <span class="ticker-item"><i class="fa-solid fa-clapperboard text-gold"></i> <strong>Queue:</strong> New client movie submissions syncing in real-time</span>
+                <span class="ticker-item"><i class="fa-solid fa-chart-line text-cyan"></i> <strong>Status:</strong> Active promotions streaming directly from SQLite Database</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🌟 GLOSSY PREMIUM NAVBAR -->
+    <nav class="navbar">
+        <a href="{{ url_for('index') }}" class="brand-logo">
+            <div class="logo-badge">
+                <i class="fa-solid fa-film"></i>
+            </div>
+            <span>Movie Promo<span class="glow-text">HQ</span></span>
+        </a>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}" class="nav-item"><i class="fa-solid fa-chart-pie"></i> Campaigns</a>
+            <a href="{{ url_for('submit_movie') }}" class="nav-item"><i class="fa-solid fa-cloud-arrow-up"></i> Submit Movie</a>
+            <a href="{{ url_for('company_profile') }}" class="nav-item"><i class="fa-solid fa-building"></i> Company Profile</a>
+            <a href="{{ url_for('admin_panel') }}" class="nav-item admin-glow-btn"><i class="fa-solid fa-shield-halved"></i> Admin Portal</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert-box"><i class="fa-solid fa-circle-check"></i> {{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+</body>
+</html>
